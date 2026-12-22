@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+evaluation/generated/
+evaluation/eval_mcq_results/
+evaluation/eval_dimension_results/
+.DS_Store
+
+.venv/
+.env
+.env.*
+generated/
+results/
+eval_results*/
+evaluation/eval_results*/
+*.tmp

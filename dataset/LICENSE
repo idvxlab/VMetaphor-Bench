@@ -1,0 +1,15 @@
+VMetaphor-Bench dataset
+
+The authors of VMetaphor-Bench release the structured annotations and generation
+prompts under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
+
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+For attribution, cite “Blending Concepts: Benchmarking Visual Metaphor Generation
+in Text-to-Image Models” (ICLR 2027), credit the authors, link to the license and
+indicate any changes. The paper is available at https://arxiv.org/abs/2609.02502.
+
+Original third-party images remain the property of their respective rights holders.
+This license applies to the data identified above and excludes third-party images
+and software.
