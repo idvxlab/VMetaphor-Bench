@@ -16,8 +16,6 @@ VMetaphor-Bench measures how well text-to-image models express a visual metaphor
 
 ![Thematic categories, visual metaphor structures and selected model results](imgs/overview.png)
 
-*The overview shows the 11 models in the arXiv preprint. The [ICLR leaderboard](#leaderboard) also includes SDXL Base, bringing the total to 12.*
-
 ## Quick start
 
 Run commands from the repository root with Python 3.10 or later. To evaluate images you already have, install the evaluation client and point it at a vision judge.
