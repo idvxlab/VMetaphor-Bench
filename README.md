@@ -176,7 +176,7 @@ python evaluation/score_dimension.py --results-dir results/full/dimension --csv 
 
 ## Leaderboard
 
-Results from Tables 2 and 8 of the accepted ICLR 2027 paper, with Qwen3.5-27B as judge. Rows are ordered by MCQ Overall. Domain through MCQ Overall are percentages. The last four columns use a 1–5 scale. See the [release notes](dataset/README.md#release-notes) for annotation corrections.
+Results from Tables 2 and 8 of the accepted ICLR 2027 paper, with Qwen3.5-27B as judge. Rows are ordered by MCQ Overall. Domain through MCQ Overall are percentages. The last four columns use a 1–5 scale.
 
 ### Conceptual prompts
 

@@ -64,10 +64,6 @@ Each question has four options. The `gt` field is the correct option letter. The
 }
 ```
 
-## Release notes
-
-This release incorporates seven source/target direction corrections with revised mapping questions and one missing meaning with its Q4 answer. It also normalizes structure labels to lowercase and aligns the metadata for `1007328641659041133` with its existing Q3 answer, `fusion`. Use both files from the same release. The table in the main README reports the paper's published measurements.
-
 ## Attribution and source images
 
 Annotations and prompts are distributed under [CC BY 4.0](LICENSE). The original images are linked by URL and are subject to their creators' rights. To visit a Pinterest page, use `https://www.pinterest.com/pin/{pin_id}/`. Source images are unnecessary for generation and evaluation.
