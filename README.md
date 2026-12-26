@@ -8,7 +8,7 @@
 
 Chuer Chen · Zichen Wang · Yi He · Zhengxi Yu · Nan Cao
 
-[📄 Paper](https://arxiv.org/abs/2609.02502)
+[📄 Paper](https://arxiv.org/abs/2609.02502) · [🌐 Project Page (source)](docs/)
 
 </div>
 
