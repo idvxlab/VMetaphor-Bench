@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blending Concepts · VMetaphor-Bench</title>
+    <meta
+      name="description"
+      content="Explore VMetaphor-Bench, an ICLR 2027 benchmark for visual metaphor generation. Compare 12 text-to-image models and try the evaluation questions."
+    />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="benchmark.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></symbol>
+        <symbol id="github" viewBox="0 0 24 24">
+          <path
+            stroke="none"
+            fill="currentColor"
+            d="M12 .6a11.8 11.8 0 0 0-3.73 23c.59.11.81-.26.81-.57v-2.2c-3.3.73-4-1.4-4-1.4-.54-1.37-1.31-1.73-1.31-1.73-1.08-.74.08-.72.08-.72 1.2.09 1.82 1.22 1.82 1.22 1.06 1.8 2.78 1.28 3.45.97.11-.77.42-1.28.76-1.58-2.64-.29-5.41-1.31-5.41-5.85 0-1.29.47-2.35 1.22-3.18-.12-.31-.53-1.5.12-3.14 0 0 1-.32 3.26 1.21a11.3 11.3 0 0 1 5.93 0c2.26-1.53 3.26-1.21 3.26-1.21.65 1.64.24 2.83.12 3.14.76.83 1.22 1.89 1.22 3.18 0 4.55-2.78 5.55-5.43 5.84.44.38.81 1.1.81 2.22v3.23c0 .31.22.68.82.57A11.8 11.8 0 0 0 12 .6Z"
+          />
+        </symbol>
+        <symbol id="paper" viewBox="0 0 24 24">
+          <path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h6" />
+        </symbol>
+        <symbol id="data" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="5" rx="8.5" ry="3.3" />
+          <path d="M3.5 5v14c0 4.5 17 4.5 17 0V5m-17 7c0 4.5 17 4.5 17 0" />
+        </symbol>
+        <symbol id="icon-copy" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="13" height="13" rx="2" />
+          <path d="M16 5V3H3v13h2" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a href="#overview" class="brand"
+          ><img src="mark.svg" width="42" height="34" alt="" />VMetaphor-Bench</a
+        >
+        <nav id="nav" aria-label="Project">
+          <a href="#overview" aria-current="location">Overview</a><a href="#benchmark">Benchmark</a
+          ><a href="#examples">Examples</a><a href="#leaderboard">Leaderboard</a
+          ><a href="#citation">Citation</a>
+        </nav>
+        <a class="git" href="https://github.com/idvxlab/VMetaphor-Bench"
+          ><svg><use href="#github" /></svg>GitHub<svg class="small"><use href="#ext" /></svg
+        ></a>
+        <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Navigation menu">
+          <svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section id="overview" class="wrap">
+        <div class="hero">
+          <div class="intro">
+            <div class="kicker"><span class="spark" aria-hidden="true"></span> ICLR 2027</div>
+            <h1>Blending <em>Concepts</em></h1>
+            <p class="subtitle">
+              Benchmarking Visual Metaphor Generation<br class="wide" />
+              in Text-to-Image Models
+            </p>
+            <p class="authors">
+              <span>Chuer Chen</span>, <span>Zichen Wang</span>, <span>Yi He</span>,
+              <span>Zhengxi Yu</span>, <span>Nan Cao</span>
+            </p>
+            <div class="actions">
+              <a class="button dark" href="https://arxiv.org/abs/2609.02502"
+                ><svg><use href="#paper" /></svg>Paper</a
+              ><a class="button" href="https://github.com/idvxlab/VMetaphor-Bench/tree/master/dataset"
+                ><svg><use href="#data" /></svg>Dataset</a
+              ><a class="button" href="https://github.com/idvxlab/VMetaphor-Bench#quick-start"
+                ><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16" /></svg>Code</a
+              >
+            </div>
+          </div>
+          <div
+            class="showcase"
+            role="region"
+            aria-label="Visual metaphor examples"
+            aria-roledescription="carousel"
+          >
+            <div class="art earth" id="art">
+              <img
+                fetchpriority="high"
+                id="visual"
+                src="assets/earth.jpg"
+                alt="The Earth with a burning bomb fuse, from Figure 3"
+              />
+              <div class="note target">
+                <span>Earth</span
+                ><svg viewBox="0 0 100 64"><path d="M3 6Q18 55 93 51m-14-9 15 9-15 9" /></svg>
+              </div>
+              <div class="note source">
+                <span>Bomb</span
+                ><svg viewBox="0 0 100 64"><path d="M95 57Q93 11 7 17m17-12L6 17l15 11" /></svg>
+              </div>
+            </div>
+            <div class="pager">
+              <button class="circle prev" aria-label="Previous metaphor">
+                <svg><use href="#arrow" /></svg>
+              </button>
+              <div id="dots" aria-label="Choose metaphor"></div>
+              <button class="circle next" aria-label="Next metaphor">
+                <svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+            <span class="sr" aria-live="polite" id="slide-text"></span>
+          </div>
+        </div>
+        <div class="stats">
+          <div>
+            <svg viewBox="0 0 48 48">
+              <path d="M17 6 5 10l8 32 28-7-1-5" />
+              <rect
+                x="13"
+                y="7"
+                width="30"
+                height="30"
+                rx="3"
+                transform="rotate(8 28 22)"
+                fill="var(--paper)"
+              />
+              <g transform="rotate(8 28 22)">
+                <path d="m14 30 9-10 5 5 5-4 9 10" />
+                <circle class="ink" cx="34" cy="15" r="3" />
+              </g>
+            </svg>
+            <div><b>1,500</b>Visual metaphors</div>
+          </div>
+          <div>
+            <svg viewBox="0 0 48 48">
+              <path d="M6 8h28a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H18L8 39v-8H6a3 3 0 0 1-3-3V11q0-3 3-3Z" />
+              <path d="M43 17v16q0 3-3 3h-2v7l-9-7h-9" />
+              <path class="accent" d="M16 16a4.4 4.4 0 1 1 7 3q-3 1-3 3m0 4v.1" />
+            </svg>
+            <div><b>9,594</b>Multiple-choice questions</div>
+          </div>
+          <div>
+            <svg viewBox="0 0 48 48">
+              <rect x="5" y="5" width="15" height="15" rx="2" />
+              <circle cx="35" cy="13" r="8" />
+              <path d="M13 27 22 42H4Z" />
+              <path class="ink" d="m34 25 10 10-10 10-10-10Z" />
+            </svg>
+            <div><b>10</b>Thematic categories</div>
+          </div>
+          <div>
+            <svg viewBox="0 0 48 48">
+              <path d="m24 3 19 10-19 10L5 13Z" />
+              <path d="m5 13 0 22 19 10 19-10V13M24 23v22" />
+              <path class="accent" d="m14.5 8 19 10v10m-19-10 19-10M14.5 18v9" />
+            </svg>
+            <div><b>12</b>Models evaluated</div>
+          </div>
+        </div>
+      </section>
+      <section id="benchmark" class="wrap section">
+        <div class="eyebrow">01 &nbsp; / &nbsp; Benchmark</div>
+        <h2>How do you test a <em>metaphor?</em></h2>
+        <p class="lead">
+          A globe with a burning fuse suggests a world in danger. But did the model draw the right
+          objects, combine them as intended, and convey the message?
+        </p>
+        <div class="method">
+          <div>
+            <h3>Two ways to prompt</h3>
+            <p>
+              A conceptual prompt names the domains, suggests a structure and states the intended
+              meaning. A descriptive prompt spells out the visual details, including how individual
+              elements should correspond.
+            </p>
+          </div>
+          <div>
+            <h3>Two ways to evaluate</h3>
+            <p>
+              Multiple-choice questions test domains, structure, meaning and element mappings. A judge
+              also sees the reference annotation and rates metaphoric efficacy, metaphor logic and
+              perceptual harmony from 1 to 5.
+            </p>
+          </div>
+        </div>
+        <div class="quiz">
+          <div class="quiz-art">
+            <img src="assets/earth.jpg" alt="An Earth-shaped bomb with a lit fuse" loading="lazy" /><span
+              >Generated image · Figure 3</span
+            >
+          </div>
+          <div class="quiz-inner">
+            <div class="quiz-top"><span id="level"></span><span id="progress"></span></div>
+            <div id="question-area" aria-live="polite">
+              <h3 id="question"></h3>
+              <div id="answers"></div>
+              <p id="feedback"></p>
+            </div>
+            <div class="quiz-nav">
+              <button id="prev-question">Previous</button
+              ><button id="next-question">Next question</button>
+            </div>
+          </div>
+        </div>
+        <p class="caption">
+          Try the benchmark questions above. The answer key follows the annotated metaphor. A generated
+          image can depart from that reference, especially in the details of its mapping.
+        </p>
+      </section>
+      <section id="examples" class="wrap section">
+        <div class="eyebrow">02 &nbsp; / &nbsp; Examples</div>
+        <h2>One prompt, <em>many interpretations</em></h2>
+        <p class="lead">Choose an example to compare model outputs for the same conceptual prompt.</p>
+        <div class="filters" id="filters" aria-label="Filter examples by annotated structure"></div>
+        <div class="gallery" id="gallery"></div>
+        <button id="more" class="button"></button>
+      </section>
+      <section id="leaderboard" class="wrap section">
+        <div class="eyebrow">03 &nbsp; / &nbsp; Results</div>
+        <h2>Leaderboard</h2>
+        <div class="board-head">
+          <p>12 models · Qwen3.5-27B judge · Tables 2 and 8</p>
+          <div class="switch">
+            <button data-setting="conceptual" aria-pressed="true">Conceptual</button
+            ><button data-setting="descriptive" aria-pressed="false">Descriptive</button>
+          </div>
+        </div>
+        <div class="scroll" role="region" aria-label="Sortable model scores" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th colspan="2"></th>
+                <th colspan="5">MCQ accuracy (%)</th>
+                <th colspan="4">Dimension scores (1–5)</th>
+              </tr>
+              <tr id="columns"></tr>
+            </thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+        <div class="below">
+          <p class="caption">
+            Select a column to sort. MCQ overall averages across individual questions. Dimension overall
+            averages across valid ratings.
+          </p>
+          <a download="vmetaphor-conceptual.csv" id="csv"
+            >Download CSV <svg viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M4 16v5h16v-5" /></svg
+          ></a>
+        </div>
+        <p class="finding" id="finding"></p>
+        <a class="button dark" href="https://github.com/idvxlab/VMetaphor-Bench#evaluate-your-own-model"
+          >Evaluate your model<svg><use href="#ext" /></svg
+        ></a>
+      </section>
+      <section id="citation" class="wrap section">
+        <div class="eyebrow">04 &nbsp; / &nbsp; Citation</div>
+        <div class="below">
+          <h2>Cite this <em>work</em></h2>
+          <button class="button" id="copy">
+            <svg><use href="#icon-copy" /></svg><span aria-live="polite">Copy BibTeX</span>
+          </button>
+        </div>
+        <pre tabindex="0"><code id="bib">@inproceedings{chen2027blending,
+  title     = {Blending Concepts: Benchmarking Visual Metaphor Generation in Text-to-Image Models},
+  author    = {Chen, Chuer and Wang, Zichen and He, Yi and Yu, Zhengxi and Cao, Nan},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2609.02502}
+}</code></pre>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#overview"
+        ><img src="mark.svg" alt="" width="34" height="26" />VMetaphor-Bench</a
+      ><span>ICLR 2027</span><a href="#overview">Back to top ↑</a>
+    </footer>
+    <dialog id="compare" aria-labelledby="compare-title">
+      <div class="dialog-inner">
+        <div class="below">
+          <span class="eyebrow" id="meta"></span
+          ><button id="dismiss" class="circle" aria-label="Close comparison">
+            <svg><use href="#close" /></svg>
+          </button>
+        </div>
+        <h3 id="compare-title"></h3>
+        <p id="prompt"></p>
+        <div id="outputs"></div>
+        <details>
+          <summary>Annotated element mappings</summary>
+          <ul id="maps"></ul>
+        </details>
+        <div class="below">
+          <small id="origin"></small><button id="next-example">Next example →</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
